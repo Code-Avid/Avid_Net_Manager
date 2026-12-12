@@ -1,80 +1,73 @@
-# NetUsage Analyzer
+# Avid Manager
 
-A local Windows desktop application that exports historical per-application network usage from the Windows SRUM database.
+**Check your internet usage.** A simple, offline Windows app that shows how much network data each application has used, read straight from Windows' own SRUM database.
 
-## Supported targets
+## ⬇️ Download
 
-- Windows 10 x64
-- Windows 11 x64
+### **[Download AvidManager.exe](https://github.com/YOUR_USERNAME/REPO_NAME/releases/latest/download/AvidManager.exe)**
 
-The project uses one Python codebase and provides separate build scripts. Build each executable on its target Windows version for the best compatibility assurance.
+If the link does not work, open the [latest release](https://github.com/YOUR_USERNAME/REPO_NAME/releases/latest) and download **AvidManager.exe** from the *Assets* list.
 
-## Important data limitation
+Windows 10 / 11 (64-bit). No installation needed: download the file and double-click it.
 
-SRUM is a Windows-maintained historical resource-usage database. It does not guarantee a complete accounting of every byte transferred by every application. The report explicitly identifies its source and limitations. The selected 7/14/30-day period is a rolling window ending at the time of analysis, limited to records that actually exist in SRUM.
+- If Windows SmartScreen shows "Windows protected your PC", click **More info → Run anyway**. The app is not code-signed, so this warning is normal.
+- Windows asks for administrator approval (UAC) when you press **Check**. This is required to read the SRUM database.
 
-## External parser
+## What it does
 
-This project uses **SrumECmd** by Eric Zimmerman to read SRUM. It is not included in this source archive.
+- **Beginner level:** pick *last 24 hours / 7 days / 30 days* and how many apps to show, press **Check**, and get a table with the app name, data used and install location (with a copy button). The table can be saved as CSV.
+- **Professional level:** choose any period (as far back as Windows kept data) and export a full report as **TXT, JSON and CSV**, with more detail than the beginner table.
+- Persian and English interface and reports, light and dark theme, saves to your Desktop by default (changeable).
 
-1. Download the **.NET Framework 4.7.2** build from the official project page:
-   https://github.com/EricZimmerman/Srum
-2. Extract the complete SrumECmd distribution.
-3. Copy `SrumECmd.exe` and all companion DLL/dependency files into this project's `tools` directory.
-4. Confirm that the tool runs on the target Windows version. The .NET Framework 4.7.2 build requires .NET Framework 4.7.2 or later.
-5. Review the upstream license and notices before redistributing the bundled parser inside a public application.
+## Requirements
 
-The application itself is offline during analysis. Downloading the parser and installing the build tools requires internet access during preparation.
+- Windows 10 or 11, 64-bit
+- WebView2 Runtime (already included in Windows 11 and most Windows 10 installs)
+- .NET Framework 4.7.2 or later (already included in most systems)
 
-## Build prerequisites
+## Good to know
 
-On the build computer:
-
-- Python 3.10 or later (64-bit)
-- Internet access for installing PyInstaller
-- The SrumECmd .NET Framework build in `tools/`
-
-Build on Windows 10:
-```bat
-build_win10.bat
-```
-
-Build on Windows 11:
-```bat
-build_win11.bat
-```
-
-Output:
-- `dist/NetUsageAnalyzer_Win10.exe`
-- `dist/NetUsageAnalyzer_Win11.exe`
-
-PyInstaller does not cross-compile Windows executables for different Windows versions. Run the corresponding script on the target OS. Both build scripts use the same source.
-
-## Run
-
-1. Launch the executable.
-2. Select 7, 14, or 30 days.
-3. Choose a destination folder (Desktop is the default).
-4. Click **Analyze Internet Usage**.
-5. Approve the Windows UAC administrator prompt.
-6. Open the generated `NetUsage_Report_YYYYMMDD_HHMMSS` folder.
-
-## Output files
-
-- `AI_INTERNET_USAGE_REPORT.txt` — readable, AI-friendly summary
-- `internet_usage.json` — structured machine-readable report
-- `internet_usage.csv` — application totals
-- `internet_usage_daily.csv` — daily totals per application
-- `srum_raw/` — original CSV exports from SrumECmd
-- `srum_extraction_log.txt` — parser command and diagnostic output
+- SRUM records **all** network traffic, including your local network (for example copying files to a PS4 or another PC on the same router). The numbers are therefore not always "internet" usage. Your router's traffic counter is the accurate source for that.
+- Windows usually keeps only about 30 days of SRUM data, so longer periods only contain what exists.
+- Some rows show as *Unknown application*: SRUM did not keep a name for them (often services or system traffic).
+- Traffic through a VPN/proxy tool may be counted both for the app and for the tunnel.
+- SRUM is not a packet capture. The app does not show destination addresses.
 
 ## Privacy
 
-All analysis and report generation occur locally. The app does not send usage data to a server. Reports may contain application paths and usage patterns; treat them as private.
+Everything runs locally. No data is sent anywhere. Reports can contain application paths and usage patterns, so treat them as private.
 
-## Known limitations
+## Output files (professional level)
 
-- Application names depend on the identifiers available in SRUM and the optional SOFTWARE hive mapping.
-- Some SRUM versions may change CSV field names. The parser detects common sent/received byte column names and stops rather than inventing totals if it cannot identify them.
-- This first release does not provide destination IP/domain attribution. SRUM per-application usage totals should not be confused with a full packet capture.
-- .NET Framework 4.7.2 or later is required by the bundled SrumECmd build. Many Windows 10/11 systems already include a compatible .NET Framework version, but this must be verified on each target.
+A folder named `NetUsage_Report_YYYYMMDD_HHMMSS` containing:
+
+- `AI_INTERNET_USAGE_REPORT.txt`: readable summary, handy for pasting into an AI assistant
+- `internet_usage.json`: structured data
+- `internet_usage.csv`: totals per application
+- `internet_usage_daily.csv`: daily totals per application
+- `srum_raw/`: the original SrumECmd CSV files
+- `srum_extraction_log.txt`: parser command and log
+
+## Build from source
+
+```
+src/      Python backend
+ui/       HTML / CSS / JS interface (ui/js/config.js and ui/js/i18n.js hold the easy settings)
+assets/   app icon (app.ico)
+tools/    SrumECmd (not included, see below)
+```
+
+1. Download the **.NET Framework 4.7.2** build of **SrumECmd** (by Eric Zimmerman) from https://github.com/EricZimmerman/Srum and copy `SrumECmd.exe` with all its DLLs into `tools/`.
+2. Put the Persian font at `ui/fonts/Vazir-Bold.ttf` (optional).
+3. Run from source: `py -3 -m pip install pywebview` then `py -3 src\main.py`
+4. Build the exe: run `build_win11.bat` (or `build_win10.bat`). Output: `dist\AvidManager_Win11.exe`.
+
+PyInstaller does not cross-compile, so build on the Windows version you want to target. An exe built on Windows 11 was also tested on Windows 10 and ran fine.
+
+## License
+
+This project is released under the **MIT License** (see [LICENSE](LICENSE)). Anyone may download, use, modify, fork and redistribute it, including adding their own features. The one condition: **keep the license notice and credit this project as the original source** (for example "Based on Avid Manager by YOUR NAME, https://github.com/YOUR_USERNAME/REPO_NAME").
+
+Third-party parts keep their own licenses: SrumECmd (Eric Zimmerman) is not included in this repository and must be downloaded separately; check its license before redistributing it inside your own build. See `LICENSE-NOTICES.md`.
+
+Forks and improvements are welcome.
