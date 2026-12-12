@@ -4,7 +4,7 @@
 
 ## ⬇️ Download
 
-### **[Download AvidManager.exe](https://github.com/YOUR_USERNAME/REPO_NAME/releases/latest/download/AvidManager.exe)**
+### **[Download AvidManager.exe](https://github.com/Code-Avid/Avid_Net_Manager/releases/download/v1.0.0/AvidManager_Win11.exe)**
 
 If the link does not work, open the [latest release](https://github.com/YOUR_USERNAME/REPO_NAME/releases/latest) and download **AvidManager.exe** from the *Assets* list.
 
