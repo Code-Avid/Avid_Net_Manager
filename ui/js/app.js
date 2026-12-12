@@ -46,6 +46,7 @@
   }
   function applyTheme() {
     document.body.classList.toggle("dark", S.theme === "dark");
+    if (api && api.set_titlebar) api.set_titlebar(S.theme === "dark");
   }
   function seg(el, items, current, onPick) {
     el.textContent = "";

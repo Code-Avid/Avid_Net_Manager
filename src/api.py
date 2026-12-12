@@ -8,10 +8,10 @@ from pathlib import Path
 
 import webview
 
-from analyzer import AdminDenied, run_beginner, run_pro, MAX_HOURS, MAX_APPS
+from analyzer import resource_path, AdminDenied, run_beginner, run_pro, MAX_HOURS, MAX_APPS
 from report_generator import write_table_csv
 from settings import load_settings, save_settings, validate
-from system_info import get_windows_version, is_admin
+from system_info import get_windows_version, is_admin, set_titlebar_theme, set_window_icon
 
 
 class Api:
@@ -43,6 +43,23 @@ class Api:
         except (ValueError, TypeError):
             return False
         save_settings(self._settings)
+        return True
+
+    # ---- native title bar follows the theme ------------------------------------
+    def _hwnd(self):
+        try:
+            return int(self._window.native.Handle.ToInt64())
+        except Exception:
+            try:
+                import ctypes
+                return int(ctypes.windll.user32.FindWindowW(None, self._window.title) or 0)
+            except Exception:
+                return 0
+
+    def set_titlebar(self, dark):
+        hwnd = self._hwnd()
+        set_titlebar_theme(hwnd, bool(dark))
+        set_window_icon(hwnd, str(resource_path("assets/app.ico")))
         return True
 
     # ---- folders ---------------------------------------------------------------
