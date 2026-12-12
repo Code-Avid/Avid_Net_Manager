@@ -1,0 +1,2 @@
+Place SrumECmd.exe and all companion DLL files from the official .NET Framework 4.7.2 distribution here.
+See README.md for details.

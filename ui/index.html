@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آوید منیجر | Avid Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===== Sidebar (right column) ===== -->
+  <aside class="side">
+    <div class="brand">
+      <h1 data-i18n="app.title"></h1>
+      <p data-i18n="app.subtitle"></p>
+    </div>
+
+    <nav class="menu">
+      <button class="tab active" data-view="analyze">
+        <svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span class="t" data-i18n="nav.analyze"></span>
+      </button>
+      <button class="tab" data-view="level">
+        <svg class="i" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        <span class="t" data-i18n="nav.level"></span>
+      </button>
+      <button class="tab" data-view="settings">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="t" data-i18n="nav.settings"></span>
+      </button>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <!-- Light / dark: sun and moon -->
+    <button class="theme" id="swTheme" type="button" aria-label="theme">
+      <span class="knob"></span>
+      <span class="half sun"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      <span class="half moon"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+    </button>
+
+    <!-- About us: links come from ui/js/config.js -->
+    <div class="about hidden" id="about">
+      <h4 data-i18n="about.title"></h4>
+      <div class="links" id="aboutLinks"></div>
+    </div>
+  </aside>
+
+  <!-- ===== Content ===== -->
+  <main class="content">
+
+    <section id="view-analyze">
+      <div id="panelBeginner" class="card">
+        <h2 data-i18n="beginner.title"></h2>
+        <p class="lead" data-i18n="beginner.hint"></p>
+        <div class="seg" id="periodSeg"></div>
+        <div class="row">
+          <label class="lbl" for="countInput" data-i18n="beginner.count"></label>
+          <div class="field num"><input id="countInput" type="number" min="1" step="1"></div>
+          <button class="btn primary" id="btnCheck" data-i18n="beginner.check"></button>
+        </div>
+      </div>
+
+      <div id="panelPro" class="card hidden">
+        <h2 data-i18n="pro.title"></h2>
+        <p class="lead" data-i18n="pro.hint"></p>
+        <div class="lbl" data-i18n="pro.range"></div>
+        <div class="seg" id="proSeg" style="margin-top:.5rem"></div>
+        <div class="row">
+          <label class="lbl" for="daysInput" data-i18n="pro.custom"></label>
+          <div class="field num"><input id="daysInput" type="number" min="1" step="1"></div>
+          <span class="lbl" data-i18n="pro.days"></span>
+        </div>
+        <div class="row">
+          <span class="lbl" data-i18n="pro.reportLang"></span>
+          <div class="seg" id="reportLangSeg"></div>
+        </div>
+        <div class="row">
+          <span class="lbl" data-i18n="save.folder"></span>
+          <div class="field folder"><input class="folderInput" readonly></div>
+          <button class="btn btnBrowse" data-i18n="save.browse"></button>
+        </div>
+        <p class="lead" style="margin:.8rem 0 0" data-i18n="pro.note"></p>
+        <button class="btn primary big" id="btnPro" data-i18n="pro.run"></button>
+      </div>
+
+      <div id="busyBox" class="card hidden">
+        <div id="statusText"></div>
+        <div class="bar"><i></i></div>
+      </div>
+
+      <div id="errorBox" class="card hidden">
+        <h2 data-i18n="err.title"></h2>
+        <div id="errorText" class="error"></div>
+        <div class="row"><button class="btn" id="btnCopyError" data-i18n="err.copy"></button></div>
+      </div>
+
+      <div id="resultBeginner" class="card hidden">
+        <div class="summary">
+          <span id="tableSummary" class="muted"></span>
+          <button class="btn" id="btnSaveTable" data-i18n="table.save"></button>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr>
+              <th data-i18n="table.rank"></th><th data-i18n="table.name"></th>
+              <th data-i18n="table.volume"></th><th data-i18n="table.path"></th>
+            </tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div id="saveNote" class="files"></div>
+      </div>
+
+      <div id="resultPro" class="card hidden">
+        <h2 data-i18n="result.done"></h2>
+        <div class="stats" id="proStats"></div>
+        <div class="muted" data-i18n="result.folder"></div>
+        <div class="files" id="proFolder"></div>
+        <div class="files" id="proFiles"></div>
+        <div id="proWarn" class="warn hidden" data-i18n="result.limited"></div>
+        <div class="row"><button class="btn primary" id="btnOpenReport" data-i18n="result.open"></button></div>
+      </div>
+    </section>
+
+    <section id="view-level" class="hidden">
+      <div class="card">
+        <h2 data-i18n="level.title"></h2>
+        <p class="lead"><span data-i18n="level.current"></span>: <span class="badge" id="levelBadge"></span></p>
+        <div class="opts">
+          <button class="opt" data-level="beginner"><h3 data-i18n="level.beginner"></h3><p data-i18n="level.beginner.desc"></p></button>
+          <button class="opt" data-level="pro"><h3 data-i18n="level.pro"></h3><p data-i18n="level.pro.desc"></p></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="hidden">
+      <div class="card">
+        <h2 data-i18n="settings.title"></h2>
+        <div class="setting">
+          <span data-i18n="settings.language"></span>
+          <div class="seg" id="langSeg"></div>
+        </div>
+        <div class="setting">
+          <span data-i18n="save.folder"></span>
+          <span style="display:flex;gap:.7rem;flex:1 1 20rem;flex-wrap:wrap;justify-content:flex-end">
+            <div class="field folder"><input class="folderInput" readonly></div>
+            <button class="btn btnBrowse" data-i18n="save.browse"></button>
+            <button class="btn btnOpenFolder" data-i18n="save.open"></button>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot" id="footer"></div>
+  </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
